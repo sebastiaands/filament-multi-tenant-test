@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,11 +14,37 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        DB::table('teams')->insert([
+            'name' => 'Test Team A',
         ]);
+
+        DB::table('teams')->insert([
+            'name' => 'Test Team B',
+        ]);
+
+        DB::table('users')->insert([
+            'team_id' => 1,
+            'name' => 'Test user',
+            'email' => 'test@example.com',
+            'password' => Hash::make('password'),
+        ]);
+
+        for ($i = 1; $i <= 20; $i++) {
+            DB::table('cars')->insert([
+                'team_id' => 1,
+                'make' => "Test Car A $i",
+                'model' => "Test Model $i",
+                'year' => 2025,
+            ]);
+        }
+
+        for ($i = 1; $i <= 20; $i++) {
+            DB::table('cars')->insert([
+                'team_id' => 2,
+                'make' => "Test Car B $i",
+                'model' => "Test Model $i",
+                'year' => 2025,
+            ]);
+        }
     }
 }
